@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>レジシステム 配布・利用にあたっての注意事項</title>
-<link rel="icon" type="image/png" href="https://illust8.com/wp-content/uploads/2022/04/cash-register_16279.png">
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/ishiinopasokon8610-afk/image-list/main/images/register-sabicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,7 +22,7 @@
       従業員の方への引き継ぎや、社内ルール整備の参考資料としてもご活用いただけます。
     </p>
     <div class="hero-meta">
-      <span class="receipt-line">最終確認日<span class="dots"></span><time>随時更新</time></span>
+      <span class="receipt-line">最終確認日<span class="dots"></span><time datetime="2026-11-16">2026年11月16日</time></span>
       <span class="receipt-line">連絡先<span class="dots"></span><a href="mailto:ishiinopasokon8610@gmail.com">ishiinopasokon8610@gmail.com</a></span>
     </div>
   </div>
@@ -54,7 +54,7 @@
           <li>本システムは、ブラウザ上で動作するWebアプリケーションです。特別なインストール作業を行わなくても、対応するブラウザさえあれば動作します。パソコン・タブレットなど、複数の端末でも同じように利用できるよう設計されています。</li>
           <li>対応ブラウザとしては、Google Chrome・Microsoft Edge等の最新版のご利用を推奨します。古いバージョンのブラウザや、一部の機能を制限したブラウザ（プライベートブラウジングモードなど）では、localStorageへの保存やWeb Speech API（音声読み上げ）、Wake Lock（画面スリープ防止）等、一部機能が正しく動作しない場合があります。</li>
           <li>会計データ、会員情報、勤怠（タイムカード）記録、割引・自動化バーコードの登録内容、レシートに印字するクーポンの登録内容などの主なデータは、基本的にご利用の端末のブラウザ内（localStorage）に保存される仕組みになっています。これは、レジとしての操作をオフライン環境でも問題なく行えるようにするための仕組みです。</li>
-          <li>localStorageはブラウザ・端末ごとに独立しています。そのため、複数のレジ端末で同じ商品マスタ・割引設定・会員情報を共有したい場合は、後述するAblyによるリアルタイム同期機能、およびクラウドバックアップ機能を必ず利用してください。同期機能を使わずに複数端末で個別に操作を続けると、端末ごとにデータの内容がずれてしまう可能性があります。</li>
+          <li>localStorageはブラウザ・端末ごとに独立しています。そのため、複数のレジ端末で同じ商品マスタ・割引設定・会員情報を共有したい場合は、後述するFirebase Realtime Databaseによるリアルタイム同期機能、およびクラウドバックアップ機能を必ず利用してください。同期機能を使わずに複数端末で個別に操作を続けると、端末ごとにデータの内容がずれてしまう可能性があります。</li>
           <li>ただし、localStorageのみに保存している場合、ブラウザの履歴・データを消去したり、端末が故障・紛失したり、ブラウザやOSを入れ替えたりすると、それまでの記録が失われてしまう恐れがあります。売上や勤怠の記録が失われることは、事業運営上、大きな支障となり得ます。</li>
           <li>そのため本システムでは、Firebase・Google Drive等のGoogle APIを利用したクラウドバックアップ機能をあらかじめ用意しています。運用を開始される際は、必ずこれらのバックアップ機能を有効にし、定期的にデータが同期・保存される状態にしておくことを強くおすすめします。localStorageだけに頼った運用は推奨しません。</li>
           <li>バックアップ機能を有効にした場合、データはご自身で設定したGoogleアカウント上のクラウド（Firebase／Google Drive）に送信・保存されます。外部の見知らぬサーバーへ無条件に送信され続けるような仕組みではなく、あくまでご自身が管理するアカウント内に保存される点をご理解ください。</li>
@@ -74,29 +74,37 @@
         <div class="service-table" role="table" aria-label="外部通信サービス一覧">
           <div class="service-row" role="row">
             <div class="service-name" role="cell">Firebase（Google）</div>
-            <div class="service-desc" role="cell">認証、データのクラウド保存・バックアップ</div>
+            <div class="service-desc" role="cell">店長認証、データのクラウド保存・バックアップ</div>
           </div>
           <div class="service-row" role="row">
-            <div class="service-name" role="cell">Ably</div>
-            <div class="service-desc" role="cell">複数端末間のリアルタイム同期（レジ端末と客用画面、複数レジ間での情報共有、割引・自動化バーコードや商品連動クーポンの登録内容の同期）</div>
+            <div class="service-name" role="cell">Firebase</div>
+            <div class="service-desc" role="cell">複数端末間のリアルタイム同期（レジ端末と客用画面、複数レジ間での情報共有、割引・自動化バーコードや商品連動クーポンの登録内容の同期）。同期するデータは「データ用コード」から作成した鍵で暗号化され、原則として24時間（カートや年齢確認などその場限りのものは5分）で自動的に削除されます</div>
           </div>
           <div class="service-row" role="row">
             <div class="service-name" role="cell">Google Drive API</div>
             <div class="service-desc" role="cell">データのバックアップ</div>
           </div>
           <div class="service-row" role="row">
-            <div class="service-name" role="cell">Open-Meteo<br><span class="service-sub">archive-api.open-meteo.com / api.open-meteo.com</span></div>
-            <div class="service-desc" role="cell">売上分析画面での天気表示のための、端末の位置情報を利用した天気データ取得（過去日分はarchive-api.open-meteo.com、本日分の天気予報はapi.open-meteo.comを使用）</div>
+            <div class="service-name" role="cell">Visual Crossing Weather<br><span class="service-sub">weather.visualcrossing.com</span></div>
+            <div class="service-desc" role="cell">売上分析画面での天気・気温の表示のための、天気データの取得（端末の位置情報の緯度・経度と日付を送信します。位置情報が使えない場合は、あらかじめ設定された代替の座標を使います）</div>
           </div>
           <div class="service-row" role="row">
-            <div class="service-name" role="cell">各種CDN<br><span class="service-sub">cdn.sheetjs.com / cdnjs.cloudflare.com / gstatic.com / ably.com 等</span></div>
-            <div class="service-desc" role="cell">ライブラリ（Excel出力・PDF出力・画像生成等）の読み込み</div>
+            <div class="service-name" role="cell">Google Apps Script・Gemini API（Google）</div>
+            <div class="service-desc" role="cell">売上分析画面の「AIによる店舗分析」のため、売上・商品・会員などの集計データ（氏名・連絡先などの個人情報は含みません）と、入力した質問文をGoogle Apps Script（中継）経由でGeminiへ送信</div>
+          </div>
+          <div class="service-row" role="row">
+            <div class="service-name" role="cell">Google翻訳（Google）</div>
+            <div class="service-desc" role="cell">表示言語を切り替えた場合に、画面に表示されている文章を翻訳のためにGoogleへ送信</div>
+          </div>
+          <div class="service-row" role="row">
+            <div class="service-name" role="cell">各種CDN・GitHub<br><span class="service-sub">cdn.sheetjs.com / cdnjs.cloudflare.com / cdn.jsdelivr.net / gstatic.com / raw.githubusercontent.com 等</span></div>
+            <div class="service-desc" role="cell">ライブラリ（Excel出力・PDF出力・バーコード生成・画像生成等）や画像・アイコンの読み込み</div>
           </div>
         </div>
 
         <p>上記以外の、身に覚えのないサーバーへの通信や、外部への不正な情報送信は、レビューした範囲では確認されていません。ただし、本システムは今後も機能追加・修正が行われる可能性があるため、配布・アップデートのたびに最新の内容をご確認いただくことを推奨します。</p>
         <p class="callout">
-          社内のネットワーク環境（ファイアウォール、Webフィルタリング等）によっては、上記の通信先が意図せずブロックされ、同期・バックアップ・天気表示等の一部機能が正常に動作しない場合があります。導入時には、上記ドメインへの通信が許可されているかについても、ネットワーク管理者様にご確認いただくことをおすすめします。
+          社内のネットワーク環境（ファイアウォール、Webフィルタリング等）によっては、上記の通信先が意図せずブロックされ、同期・バックアップ・AI店舗分析・天気表示等の一部機能が正常に動作しない場合があります。導入時には、上記ドメインへの通信が許可されているかについても、ネットワーク管理者様にご確認いただくことをおすすめします。
         </p>
       </div>
     </section>
@@ -110,7 +118,7 @@
         <p>配布を受けた方は、ご自身の環境で使用を始める前に、以下の設定を必ずご自身の情報に置き換えてください。初期設定のまま公開・運用してしまうと、認証を突破されたり、意図しない相手にバーコードを使われたりする可能性があります。</p>
 
         <ul class="check-list">
-          <li>Firebase等の各種APIキー・接続設定</li>
+          <li>Firebase等の各種APIキー・接続設定、およびデータ用コード（複数端末で同期する場合。コードが他人に知られた場合は、発行し直して全端末に入れ直してください）</li>
           <li>Google Drive等のクラウドバックアップ連携設定（アカウント連携・保存先フォルダ等）</li>
           <li>店長認証用バーコード、担当者（店員）バーコードの初期値</li>
           <li>店舗名・ロゴ等の表示情報</li>
@@ -119,7 +127,7 @@
         </ul>
 
         <p>また、運用を開始した後は、実際にバックアップが正しく行われているか、テスト的にデータを保存・復元してみるなどして、一度必ずご確認ください。バックアップの設定を有効にしただけで満足せず、実際に機能しているかどうかまで確認することが重要です。</p>
-        <p>さらに、複数端末で運用される場合は、Ablyによるリアルタイム同期が正しく機能しているかについても、実際に別端末からの操作が反映されるかをテストしたうえで、本番運用を開始することをおすすめします。</p>
+        <p>さらに、複数端末で運用される場合は、Firebaseによるリアルタイム同期（全端末に同じデータ用コードを設定した状態）が正しく機能しているかについても、実際に別端末からの操作が反映されるかをテストしたうえで、本番運用を開始することをおすすめします。</p>
       </div>
     </section>
 
@@ -131,7 +139,7 @@
       <div class="section-body">
         <ul class="policy-list">
           <li>本システムは会員の年齢・性別、購入履歴、従業員の勤怠記録など、取り扱いに注意が必要な情報を保存します。配布・導入する事業者様は、ご自身の事業に適用される個人情報保護関連法令等を遵守したうえでご利用ください。</li>
-          <li>本システムそのものには、収集したデータを開発者や第三者へ無断で送信する機能は確認されていません（前項の外部通信先一覧が、確認できた送信先のすべてです）。</li>
+          <li>本システムそのものには、収集したデータを開発者や第三者へ無断で送信する機能は確認されていません（前項の外部通信先一覧が、確認できた送信先のすべてです）。AI店舗分析・天気表示・Google翻訳は、ご利用になった場合にのみ、上記の内容が外部へ送信されます。AI店舗分析の質問文には、個人情報を入力しないでください。</li>
           <li>保存されたデータの管理責任は、本システムを導入・運用する事業者様にあります。従業員・会員への説明や、社内での取り扱いルールの整備もあわせてご検討ください。</li>
           <li>端末を廃棄・譲渡・買い替えする際は、localStorageに残っている会計データ・会員情報・勤怠記録等が第三者の手に渡らないよう、ブラウザデータの削除等、適切な処分方法をご検討ください。</li>
           <li>同一の端末・ブラウザを複数の従業員で共有して利用する運用形態の場合、操作履歴（誰がどの会計・設定変更を行ったか）の管理方法についても、あわせて事業者様側で運用ルールを定めていただくことをおすすめします。</li>
@@ -148,7 +156,7 @@
         <ul class="policy-list">
           <li>本システムは現状有姿（as-is）で提供されるものであり、動作の完全性・安全性・特定目的への適合性についていかなる保証も行うものではありません。</li>
           <li>本システムの利用・改変・配布によって生じた損害、またバックアップの未設定・不備によるデータ消失について、提供者は責任を負いません。</li>
-          <li>通信環境の不具合、外部サービス（Firebase・Ably・Google Drive・Open-Meteo等）側の障害・仕様変更・提供終了等により本システムの一部または全部の機能が利用できなくなった場合についても、提供者は責任を負いません。</li>
+          <li>通信環境の不具合、外部サービス（Firebase・Google Drive・Google Apps Script／Gemini API・Google翻訳・Visual Crossing Weather等）側の障害・仕様変更・提供終了等により本システムの一部または全部の機能が利用できなくなった場合についても、提供者は責任を負いません。</li>
           <li>本システムの二次配布・改変を行う場合は、配布先においても本注意事項を併せて共有してください。</li>
         </ul>
       </div>
