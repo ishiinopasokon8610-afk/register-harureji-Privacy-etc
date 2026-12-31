@@ -22,7 +22,7 @@
       従業員の方への引き継ぎや、社内ルール整備の参考資料としてもご活用いただけます。
     </p>
     <div class="hero-meta">
-      <span class="receipt-line">最終確認日<span class="dots"></span><time datetime="2026-11-16">2026年11月16日</time></span>
+      <span class="receipt-line">最終確認日<span class="dots"></span><time datetime="2026-12-31">2026年12月31日</time></span>
       <span class="receipt-line">連絡先<span class="dots"></span><a href="mailto:ishiinopasokon8610@gmail.com">ishiinopasokon8610@gmail.com</a></span>
     </div>
   </div>
@@ -97,7 +97,7 @@
             <div class="service-desc" role="cell">表示言語を切り替えた場合に、画面に表示されている文章を翻訳のためにGoogleへ送信</div>
           </div>
           <div class="service-row" role="row">
-            <div class="service-name" role="cell">各種CDN・GitHub<br><span class="service-sub">cdn.sheetjs.com / cdnjs.cloudflare.com / cdn.jsdelivr.net / gstatic.com / raw.githubusercontent.com 等</span></div>
+            <div class="service-name" role="cell">各種CDN・GitHub<br><span class="service-sub">cdn.sheetjs.com / cdnjs.cloudflare.com / cdn.jsdelivr.net / gstatic.com / raw.githubusercontent.com / fonts.googleapis.com / illust8.com 等</span></div>
             <div class="service-desc" role="cell">ライブラリ（Excel出力・PDF出力・バーコード生成・画像生成等）や画像・アイコンの読み込み</div>
           </div>
         </div>
@@ -139,10 +139,17 @@
       <div class="section-body">
         <ul class="policy-list">
           <li>本システムは会員の年齢・性別、購入履歴、従業員の勤怠記録など、取り扱いに注意が必要な情報を保存します。配布・導入する事業者様は、ご自身の事業に適用される個人情報保護関連法令等を遵守したうえでご利用ください。</li>
-          <li>本システムそのものには、収集したデータを開発者や第三者へ無断で送信する機能は確認されていません（前項の外部通信先一覧が、確認できた送信先のすべてです）。AI店舗分析・天気表示・Google翻訳は、ご利用になった場合にのみ、上記の内容が外部へ送信されます。AI店舗分析の質問文には、個人情報を入力しないでください。</li>
+          <li>本システムそのものには、収集したデータを開発者や第三者へ無断で送信する機能は確認されていません（前項の一覧と以下の項目が、確認できた主な送信先です）。AI店舗分析・天気表示・Google翻訳は、ご利用になった場合にのみ、上記の内容が外部へ送信されます。AI店舗分析の質問文には、個人情報を入力しないでください。</li>
           <li>保存されたデータの管理責任は、本システムを導入・運用する事業者様にあります。従業員・会員への説明や、社内での取り扱いルールの整備もあわせてご検討ください。</li>
           <li>端末を廃棄・譲渡・買い替えする際は、localStorageに残っている会計データ・会員情報・勤怠記録等が第三者の手に渡らないよう、ブラウザデータの削除等、適切な処分方法をご検討ください。</li>
           <li>同一の端末・ブラウザを複数の従業員で共有して利用する運用形態の場合、操作履歴（誰がどの会計・設定変更を行ったか）の管理方法についても、あわせて事業者様側で運用ルールを定めていただくことをおすすめします。</li>
+          <li>会員の氏名・生年月日・性別・購入履歴・保有ポイント、従業員の氏名・勤怠記録・時給や割増の設定・権限などを取り扱い、会計、会員サービス、勤怠と給与の管理に使います。</li>
+          <li>カメラ：バーコードの読み取りなどに使います。</li>
+          <li>音声入力：使用した場合、音声がブラウザの提供元（Google等）へ送られて処理されることがあります。</li>
+          <li>レシートの共有：レシート画像は、利用者が選んだアプリへ送られます。会員名やポイントが含まれる場合があるため、送り先をご確認ください。</li>
+          <li>通知：有効にした場合、配信用の端末識別情報をFirebaseに登録します。</li>
+          <li>書籍の検索：ISBNを読み取った場合、書籍情報の取得のため番号をopenBD（api.openbd.jp）へ送ります。</li>
+          <li>開発者モード：開いた場合、IPアドレスの確認のため api.ipify.org へ接続します。</li>
         </ul>
       </div>
     </section>
